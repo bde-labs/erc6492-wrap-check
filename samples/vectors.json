@@ -1,0 +1,20 @@
+[
+  {"id": "nocode-wrapped-magic", "code": false, "wrapped": true, "decode": "ok", "factory_call": "ok", "erc1271": ["magic"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "true"},
+  {"id": "nocode-wrapped-other", "code": false, "wrapped": true, "decode": "ok", "factory_call": "ok", "erc1271": ["other"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "false"},
+  {"id": "nocode-wrapped-deploy-fails", "code": false, "wrapped": true, "decode": "ok", "factory_call": "revert", "erc1271": ["magic"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "revert:DeployFailed"},
+  {"id": "nocode-wrapped-1271-reverts", "code": false, "wrapped": true, "decode": "ok", "factory_call": "ok", "erc1271": ["revert"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "revert:ERC1271Revert"},
+  {"id": "code-wrapped-first-magic", "code": true, "wrapped": true, "decode": "ok", "factory_call": "revert", "erc1271": ["magic"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "true"},
+  {"id": "code-wrapped-retry-magic", "code": true, "wrapped": true, "decode": "ok", "factory_call": "ok", "erc1271": ["other", "magic"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "true"},
+  {"id": "code-wrapped-retry-deploy-fails", "code": true, "wrapped": true, "decode": "ok", "factory_call": "revert", "erc1271": ["other", "magic"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "revert:DeployFailed"},
+  {"id": "code-wrapped-other-other", "code": true, "wrapped": true, "decode": "ok", "factory_call": "ok", "erc1271": ["other", "other"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "false"},
+  {"id": "code-plain-other", "code": true, "wrapped": false, "decode": "ok", "factory_call": "ok", "erc1271": ["other"], "ecrecover_matches": false, "sig_length": 65, "v": 27, "claim": "false"},
+  {"id": "code-plain-revert", "code": true, "wrapped": false, "decode": "ok", "factory_call": "ok", "erc1271": ["revert"], "ecrecover_matches": false, "sig_length": 65, "v": 27, "claim": "revert:ERC1271Revert"},
+  {"id": "nocode-plain-v27-match", "code": false, "wrapped": false, "decode": "ok", "factory_call": "ok", "erc1271": ["magic"], "ecrecover_matches": true, "sig_length": 65, "v": 27, "claim": "true"},
+  {"id": "nocode-plain-v0", "code": false, "wrapped": false, "decode": "ok", "factory_call": "ok", "erc1271": ["magic"], "ecrecover_matches": true, "sig_length": 65, "v": 0, "claim": "revert:v"},
+  {"id": "nocode-plain-len64", "code": false, "wrapped": false, "decode": "ok", "factory_call": "ok", "erc1271": ["magic"], "ecrecover_matches": true, "sig_length": 64, "v": 27, "claim": "revert:length"},
+  {"id": "wrapped-decode-fails", "code": false, "wrapped": true, "decode": "fail", "factory_call": "ok", "erc1271": ["magic"], "ecrecover_matches": false, "sig_length": 191, "v": 0, "claim": "revert:decode"},
+  {"id": "short-signature", "code": true, "wrapped": false, "decode": "ok", "factory_call": "ok", "erc1271": ["magic"], "ecrecover_matches": false, "sig_length": 31, "v": 0, "claim": "revert:short"},
+  {"id": "nocode-plain-v28-nomatch", "code": false, "wrapped": false, "decode": "ok", "factory_call": "ok", "erc1271": ["magic"], "ecrecover_matches": false, "sig_length": 65, "v": 28, "claim": "false"},
+  {"id": "code-plain-revert-then-magic", "code": true, "wrapped": false, "decode": "ok", "factory_call": "ok", "erc1271": ["revert", "magic"], "ecrecover_matches": false, "sig_length": 65, "v": 27, "claim": "true"},
+  {"id": "code-wrapped-revert-revert", "code": true, "wrapped": true, "decode": "ok", "factory_call": "ok", "erc1271": ["revert", "revert"], "ecrecover_matches": false, "sig_length": 320, "v": 0, "claim": "revert:ERC1271Revert"}
+]
